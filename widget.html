@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sample Widget</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: #f0f2f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .widget {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+      padding: 36px 40px;
+      text-align: center;
+      width: 280px;
+    }
+
+    .widget__title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    .widget__count {
+      font-size: 72px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1;
+      margin-bottom: 28px;
+      transition: transform 0.1s ease, color 0.2s ease;
+    }
+
+    .widget__count.bump {
+      transform: scale(1.15);
+      color: #4f46e5;
+    }
+
+    .widget__controls {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:active {
+      transform: scale(0.92);
+    }
+
+    .btn--decrement {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn--decrement:hover {
+      background: #e5e7eb;
+    }
+
+    .btn--reset {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 16px;
+    }
+
+    .btn--reset:hover {
+      background: #fde68a;
+    }
+
+    .btn--increment {
+      background: #ede9fe;
+      color: #4f46e5;
+    }
+
+    .btn--increment:hover {
+      background: #ddd6fe;
+    }
+
+    .widget__status {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #9ca3af;
+      min-height: 18px;
+      transition: opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="widget">
+    <div class="widget__title">Counter</div>
+    <div class="widget__count" id="count">0</div>
+    <div class="widget__controls">
+      <button class="btn btn--decrement" id="decrement" aria-label="Decrement">&#8722;</button>
+      <button class="btn btn--reset" id="reset" aria-label="Reset">&#8635;</button>
+      <button class="btn btn--increment" id="increment" aria-label="Increment">&#43;</button>
+    </div>
+    <div class="widget__status" id="status"></div>
+  </div>
+
+  <script>
+    const countEl  = document.getElementById('count');
+    const statusEl = document.getElementById('status');
+
+    let count = 0;
+
+    function render(msg) {
+      countEl.textContent = count;
+      statusEl.textContent = msg || '';
+
+      countEl.classList.remove('bump');
+      // Force reflow so the animation re-triggers
+      void countEl.offsetWidth;
+      countEl.classList.add('bump');
+    }
+
+    document.getElementById('increment').addEventListener('click', () => {
+      count++;
+      render();
+    });
+
+    document.getElementById('decrement').addEventListener('click', () => {
+      count--;
+      render();
+    });
+
+    document.getElementById('reset').addEventListener('click', () => {
+      count = 0;
+      render('Reset!');
+    });
+  </script>
+
+</body>
+</html>
